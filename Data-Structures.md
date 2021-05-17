@@ -4,7 +4,7 @@ Let's start with the common part, it represents the state of the incoming playgr
 
 The outgoing playground data is indeed a collection of a lots of outgoing playground data, each represents a state of the playground at one moment.
 
-Notice: In json format, you use single quotes `` ' `` or double quotes `"` to enclosure a string. Every literal values of string or enum case is represented with a string. You write Int or Bool values normally (e.g. `2, 37, false, true`), but please enclose every enum to a string. For example, you write `'OPEN'` for a opened tile. You could enclose the property name (e.g. grid) with a quote or write it directly, it depends on your editor.
+Notice: In json format, you use single quotes `` ` `` or double quotes `"` to enclosure a string. Every literal values of string or enum case is represented with a string. You write Int or Bool values normally (e.g. `2, 37, false, true`), but please enclose every enum to a string. For example, you write `'OPEN'` for a opened tile. You could enclose the property name (e.g. grid) with a quote or write it directly, it depends on your editor.
 
 ### Common Part of the Playground's Incoming / Outgoing Data
 
@@ -12,7 +12,8 @@ Notice: In json format, you use single quotes `` ' `` or double quotes `"` to en
  {
    grid: [[Block]],
    layout: [[Item]],
-   misc: [[Color|Level]],
+   colors: [[Color]],
+   levels: [[Int]],
    portals: [{
      coo: { x: Int, y: Int },
      dest: { x: Int, y: Int },
@@ -26,13 +27,19 @@ Notice: In json format, you use single quotes `` ' `` or double quotes `"` to en
 
 * The **grid** is just an array of array of Block, for the definition of Block please refer to the data structure of a Block.
 
-* The **layout** is just an array of array of Item, for the definition of Block please refer to the data structure of a Item.
+* The **layout** is just an array of array of Item, for the definition of Item please refer to the data structure of a Item.
 
-* The **misc** is an array of array of, either Colors or Levels. Level represent an alias of Int, while Color is specified later at the data structure of a Color.
+* ~~The~~ **~~misc~~** ~~is an array of array of, either Colors or Levels. Level represent an alias of Int, while Color is specified later at the data structure of a Color.~~
 
-  * For the tiles corresponding to a Stair (whether it's horizontal or vertical), you use any string or `'null'` to indicate that its level will not be considered by the playground.
+  * ~~For the tiles corresponding to a Stair (whether it's horizontal or vertical), you use any string or~~ `~~'null'~~` ~~to indicate that its level will not be considered by the playground.~~
 
-  * Please keep all tiles with either Color or Level at the same time and do not mix them together.
+  * ~~Please keep all tiles with either Color or Level at the same time and do not mix them together.~~
+
+* The **colors** is an array of array of Color, for the definition of Color please refer to the enum of Colors.
+
+* The **levels** is an array of array of numbers, they must be positive (bigger than or equals 0).
+
+* Please have the same size (columns and lines) for *grid*, *layout*, *colors* and *levels*. However, only the grid is necessary, if other data are empty array, a mock data will be created.
 
 * The **portals** stores the data of portals that are linked together. For example, you link tile {3, 5} and tile {7, 4} with following code:
 
@@ -61,7 +68,6 @@ Notice: In json format, you use single quotes `` ' `` or double quotes `"` to en
 
   * stamina is an Int indicating the stamina of a Player. If no stamina is supplied, please enter `'none'` or any string.
 
-
 * Available Blocks
 
   `OPEN, BLOCKED, WATER, TREE, DESERT, HOME, MOUNTAIN, STONE, LOCK, STAIRVERTICAL, STAIRHORIZONTAL`
@@ -77,6 +83,8 @@ Notice: In json format, you use single quotes `` ' `` or double quotes `"` to en
   * `LOCK` indicates that the current tile has a lock. It couldn't be trespassed.
 
   * You can only walk through `STAIRVERTICAL` from north to south or from south to north, and `STAIRHORIZONTAL` from west to east or from east to west.
+
+    * **Please don't implement Stairs because these data structures might be changed.**
 
 * Available Items
 
@@ -109,7 +117,6 @@ Notice: In json format, you use single quotes `` ' `` or double quotes `"` to en
   ---
 
 ### The Incoming (from Front-end to Compiler) Data Structure
-
 
 ```
  {
@@ -145,7 +152,6 @@ Notice: In json format, you use single quotes `` ' `` or double quotes `"` to en
 
 ### The Outgoing (from Compiler to Front-end) Data Structure
 
-
 ```
  {
    status: 'OK',
@@ -162,7 +168,6 @@ The data structure in case of launching the program successfully.
 * The attribute `status` will be `OK`
 
 * The attribute `payload` is a list of payloads each has all attributes of data structure `playground`, along with `consoleLog` which represents the current output at a stage and `special` to carry the special info that the compiler might want to transmit to the front-end, for example, when a gem is collected, or a switch is toggled.
-
 
 * In case of an error, a `status ERROR` is thrown and instead of `payload` you will have a `msg` that carries the error report.
 
@@ -186,7 +191,8 @@ The data structure in case of launching the program successfully.
      ["NONE", "NONE", "NONE"],
      ["NONE", "NONE", "NONE"]
    ],
-   "misc": [
+   "levels": [],
+   "colors": [
      ["WHITE", "WHITE", "WHITE"],
      ["WHITE", "WHITE", "WHITE"],
      ["WHITE", "WHITE", "WHITE"],
@@ -201,5 +207,3 @@ The data structure in case of launching the program successfully.
    ]
  }
 ```
-
-Try to guess what will happen with this code and this data structure and test it in your compiler.
