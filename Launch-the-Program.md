@@ -4,8 +4,6 @@ To run the server, open the terminal, change the directory to the folder where t
 
 Then copy and run this command:
 
-`~~java -cp server.jar org.ironica.amatsukaze.ApplicationKt~~`
-
 `java -jar server-1.1.0-SNAPSHOT-all.jar`
 
 The server is now set up and you can feed the server with prepared data to evaluate the playground or test other features.
