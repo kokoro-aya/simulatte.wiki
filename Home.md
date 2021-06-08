@@ -1,14 +1,27 @@
+## Summary
 
----
+- About
 
-## Archived
+  Some basic ideas about the simulatte project.
 
-[About how to launch the server](https://github.com/kokoro-aya/amatsukaze/wiki/Launch-the-Program)
+- Data Structure
 
-[About some valid programs and how to compile them](https://github.com/kokoro-aya/amatsukaze/wiki/Some-Tested-Program-Cases)
+  Describes the json format of the data structures that the program uses
 
-[About the data structures of Amatsukaze Playground](https://github.com/kokoro-aya/amatsukaze/wiki/Data-Structures)
+- End Game Conditions
 
-[About the language syntax](https://github.com/kokoro-aya/amatsukaze/wiki/Language-Syntax)
+  Lists current conditions that you can pass to the server to specify how the game should be ended
 
-[Some more cases of real programs](https://github.com/kokoro-aya/amatsukaze/wiki/More-Cases-in-Real-Programs)
+- Design of Project
+
+  Describes the project's design and organization from a point of view of packages
+
+- Exposed API
+
+  A comprehensive list of all API that's exposed to the end user in the DSL Builder
+
+- Language Reference
+
+  A not exhaustive introduction to the Simulatte DSL, which made usage of Kotlin DSL Language. This reference borrows heavily from the official documentation but it's recommended to read the official documentation for a comprehensive understanding of the Kotlin Language.
+
+- Credits
