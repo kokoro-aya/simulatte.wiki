@@ -77,7 +77,7 @@ Here are all commands available for end users.
     -   `isOnGem`    returns if the character is on a gem
     -   `isOnOpenedSwitch`    returns if the character is on an opened switch
     -   `isOnClosedSwitch`    returns if the character is on a closed switch
-    -   `isOnGemBeeper`    returns if the character is on a beeper
+    -   `isOnBeeper`    returns if the character is on a beeper
     -   `isOnPortal`    returns if the character is on a portal
     -   `isOnPlatform`    returns if the character is on a platform
     -   `isBlocked`    returns if the character is blocked before it
