@@ -42,13 +42,13 @@ For Enum you can pass a string or use an enum class, it depends on your language
         coo: Coordinate, on: Bool,
     }],
     portals: [{
-        coo: Coordinate, dest: Coordinate, color: Color = Color.WHITE, isActive: Bool,
+        coo: Coordinate, dest: Coordinate, color: Color = Color.WHITE, energy: Int,
         // isActive translate to level = 10, otherwise level = 0
         // if undefined, color is set to Color.WHITE
     }],
     monsters: [Coordinate],
     locks: [{ // each coo must correspond to a lock in grid
-        coo: Coordinate, controlled: [Coordinate],
+        coo: Coordinate, controlled: [Coordinate], energy: Int
         // each controlled coordinate must correspond to a platform registered in `platforms`
     }],
     stairs: [{ // each coo must correspond to a stair in grid
@@ -101,7 +101,7 @@ SerializedBlock: {
         coo: Coordinate, on: Bool,
     }],
     portals: [{
-        coo: Coordinate, dest: Coordinate, energy: Int // energy > 0 means isActive, otherwise false
+        coo: Coordinate, dest: Coordinate, color: Color, energy: Int // energy > 0 means isActive, otherwise false
     }],
     platforms: [{
         coo: Coordinate, level: Int
