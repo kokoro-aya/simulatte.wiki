@@ -40,6 +40,7 @@ In order to decouple different modules and add more customizability to them, ref
 -   2020.12 - multi-characters, ranges, closure, second client implementation
 -   2021.4 - game mode, usage of annotation
 -   2021.5 - switch to Kotlin DSL, third client implementation (see ironica for more info)
+-   2022.4 - minor updates with a rewrite of React/UmiJS front-end
 
 ### Why Kotlin (1)
 
@@ -49,7 +50,7 @@ The language has lambda and functions as its first citizens, which means a lot o
 
 ### From Antlr implementation to Kotlin DSL
 
-As the project become part of the 3rd year academic project, it encountered time limit and other pressures. The design of my second language was a bit complicated to handle. At the time (with new acquired knowledges) I noticed the possibility to use Kotlin DSL to represent Kotlin codes and data structures in Kotlin. Then I decided to abandon (maybe temporarily) my language implementation and switch to the Kotlin DSL approach.
+As the project become part of an academic project, it encountered time limit and other pressures. The design of my second language was a bit complicated to handle. At the time (with new acquired knowledges) I noticed the possibility to use Kotlin DSL to represent Kotlin codes and data structures in Kotlin. Then I decided to abandon (maybe temporarily) my language implementation and switch to the Kotlin DSL approach.
 
 Luckily I have chosen Kotlin so that the transition was almost painless. The Kotlin DSL, along with codegen and eval engine, provides a perfect solution for my needs.
 
@@ -93,4 +94,4 @@ Several paths are possible from here.
 
 Lots of possibilities...
 
-For the moment I will just stop here and take a siesta. 
+This project is currently in hibernation. I'm currently working on some other projects to implement my own language. Maybe one day I will retake this project and give it another look.
